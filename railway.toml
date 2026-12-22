@@ -1,0 +1,9 @@
+[build]
+# nixpacks.toml drives the full build (Python + Node + frontend)
+
+[deploy]
+startCommand = "python api/main.py"
+healthcheckPath = "/api/health"
+healthcheckTimeout = 600
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 3

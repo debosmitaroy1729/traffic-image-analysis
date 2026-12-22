@@ -1,0 +1,29 @@
+# --- PyTorch ---
+# LOCAL / GPU: install manually before this file:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+# RAILWAY (CPU): nixpacks.toml installs torch from the whl/cpu index first.
+# torch and torchvision are intentionally omitted here to avoid pip pulling
+# the wrong (CUDA) build when running `pip install -r requirements.txt`.
+
+# --- core CV ---
+ultralytics>=8.4
+opencv-python>=4.9
+numpy>=1.26
+
+# --- model hub / weights ---
+huggingface_hub>=0.24
+
+# --- hosted SAM 3 (head counting) ---
+fal-client>=0.5
+
+# --- API server ---
+fastapi>=0.115
+uvicorn[standard]>=0.32
+python-multipart>=0.0.12
+
+# --- VLM via OpenRouter (plate OCR, scene, agent) ---
+openai>=1.40
+python-dotenv>=1.0
+
+# --- RAG rule retrieval ---
+sentence-transformers>=3.0

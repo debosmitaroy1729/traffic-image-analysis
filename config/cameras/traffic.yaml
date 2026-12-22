@@ -1,0 +1,30 @@
+# Scene model for data/samples/traffic.mp4 (1280x720)
+# Calibrate per camera once. Coordinates are in image pixels.
+
+stop_line: [[360, 470], [940, 470]]   # line across the approaching lanes
+travel_dir: [0, 1]                     # legal flow: downward (toward camera).
+                                       #   enables wrong-side + stop-line checks
+signal_roi: [1000, 25, 1240, 60]       # overhead signals at top of frame
+
+# no-parking zone polygon (image pixels). Any vehicle that stays stationary with
+# its ground-contact point inside this polygon long enough -> ILLEGAL_PARKING.
+# Omit this key to disable parking enforcement for the camera (it then DEFERs).
+no_parking: [[40, 540], [330, 540], [330, 700], [40, 700]]
+
+# no-U-turn zone polygon (image pixels). A vehicle whose heading reverses (~180deg)
+# while pivoting inside this polygon -> ILLEGAL_UTURN. Omit to allow U-turns here.
+no_uturn: [[520, 430], [780, 430], [780, 560], [520, 560]]
+
+# travel_dir above is OPTIONAL for wrong-side: when omitted, the pipeline LEARNS
+# the legal direction per region from traffic consensus (FlowField). Set it to
+# enable auto-issue (a finding off the learned flow is routed to REVIEW instead).
+
+# over-speeding (OVERSPEED): needs BOTH a pixel->metre scale at the measurement
+# band and a posted limit. Monocular speed is an estimate -> findings go to REVIEW.
+scale_mps: 0.05          # metres per pixel (~20 px = 1 m at the measurement band)
+speed_limit_kmh: 50
+
+# jaywalking (JAYWALKING): carriageway polygon; a pedestrian inside it (and not on
+# the crosswalk) is flagged. Omit road_zone to disable.
+road_zone: [[300, 300], [1000, 300], [1100, 700], [200, 700]]
+crosswalk: [[300, 300], [1000, 300], [1000, 360], [300, 360]]

@@ -1,0 +1,20 @@
+# Railpack (nixpacks) build config for VERDICT on Railway.
+# Installs Python 3.11 + Node 20 + OpenCV runtime libs in one image.
+
+[phases.setup]
+nixPkgs = ["python311", "nodejs_20", "libGL", "glib"]
+
+[phases.install]
+cmds = [
+    # CPU-only torch (no CUDA on Railway) — must go first before requirements.txt
+    "pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu",
+    # remaining Python deps
+    "pip install -r requirements.txt",
+    # install the local tva package so `from tva.*` imports work
+    "pip install -e .",
+    # build the React frontend; FastAPI serves frontend/dist/ as static files
+    "cd frontend && npm ci && npm run build"
+]
+
+[start]
+cmd = "python api/main.py"

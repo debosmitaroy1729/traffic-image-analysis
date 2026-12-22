@@ -1,0 +1,35 @@
+# secrets
+.env
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# virtualenv
+.venv/
+venv/
+
+# model weights (download via scripts/download_models.py)
+*.pt
+models/weights/
+
+# runtime artifacts
+outputs/
+.cache/
+uploads/
+
+# node
+node_modules/
+
+# raw / private data (keep data/samples and data/rules in the repo)
+data/raw/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

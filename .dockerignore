@@ -1,0 +1,24 @@
+# Python virtualenv and cache
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.cache/
+
+# Frontend build artifacts and deps (rebuilt inside Docker)
+frontend/node_modules/
+frontend/dist/
+
+# Runtime outputs (these go on a mounted volume, not in the image)
+outputs/
+uploads/
+models/weights/
+
+# Secrets
+.env
+
+# Dev tooling
+.git/
+*.md
+docs/
